@@ -1,0 +1,19 @@
+[
+    {
+        "fileHash": "sha256-62fcc8a0208b1de50b0ae84df090027dca41e309621a491dc3c76f37dc775f15",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Udhay707/Backend-AI_Background_Remover",
+        "fileSize": 25674,
+        "status": 1,
+        "language": "ta",
+        "authors": [],
+        "tvTypes": [
+            "TvSeries"
+        ],
+        "version": 7,
+        "internalName": "TamilDhoolProvider",
+        "description": "TamilDhool - Tamil serials & shows from tamildhool.tech (Sun TV, Vijay TV, Zee Tamil, Sony Vizha)",
+        "url": "https://raw.githubusercontent.com/Udhay707/Backend-AI_Background_Remover/builds/TamilDhoolProvider.cs3",
+        "name": "TamilDhoolProvider"
+    }
+]
