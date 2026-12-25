@@ -1,0 +1,18 @@
+// Use an integer for version numbers
+version = 1
+
+cloudstream {
+    description = "TamilGun - Tamil movies, dubbed movies, web series & Malayalam from tamilgun.now"
+
+    /**
+     * Status int as one of the following:
+     * 0: Down
+     * 1: Ok
+     * 2: Slow
+     * 3: Beta-only
+     */
+    status = 1
+
+    tvTypes = listOf("Movie", "TvSeries")
+    language = "ta"
+}
