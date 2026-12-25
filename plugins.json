@@ -17,10 +17,10 @@
         "name": "TamilDhoolProvider"
     },
     {
-        "fileHash": "sha256-3ecc22ca4ffa5280e86d686a43dda1117c4927aca25545c60d4a4b2f4e1a5da0",
+        "fileHash": "sha256-c8c702e03ec1b7390b56ee13ee203138e863c4dc4a021f88a0b72a0ec303b680",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Udhay707/Backend-AI_Background_Remover",
-        "fileSize": 26717,
+        "fileSize": 26991,
         "status": 1,
         "language": "ta",
         "authors": [],
@@ -28,7 +28,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "TamilGunProvider",
         "description": "TamilGun - Tamil movies, dubbed movies, web series & Malayalam from tamilgun.now",
         "url": "https://raw.githubusercontent.com/Udhay707/Backend-AI_Background_Remover/builds/TamilGunProvider.cs3",
