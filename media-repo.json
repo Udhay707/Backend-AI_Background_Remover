@@ -3,6 +3,7 @@
     "description": "media extensions",
     "manifestVersion": 1,
     "pluginLists": [
-        "https://raw.githubusercontent.com/Udhay707/Backend-AI_Background_Remover/builds/plugins.json"
+        "https://raw.githubusercontent.com/Udhay707/Backend-AI_Background_Remover/builds/plugins.json",
+        "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/plugins.json"
     ]
 }
