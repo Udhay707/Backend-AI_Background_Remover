@@ -1,5 +1,5 @@
 // Use an integer for version numbers
-version = 1
+version = 2
 
 cloudstream {
     description = "TamilGun - Tamil movies, dubbed movies, web series & Malayalam from tamilgun.now"

@@ -84,6 +84,16 @@ class TamilGunProvider : MainAPI() {
         return if (x.startsWith("http")) x else absUrl(x)
     }
 
+    // Some posters are AVIF, which older Android image loaders fail to decode
+    // (blank cards on the tablet). WordPress Photon transcodes them to JPEG.
+    private fun fixPoster(raw: String?): String? {
+        if (raw.isNullOrBlank()) return null
+        val noQuery = raw.substringBefore('?')
+        if (!noQuery.lowercase().endsWith(".avif")) return raw
+        val path = noQuery.removePrefix("https://").removePrefix("http://")
+        return "https://i0.wp.com/$path?w=768"
+    }
+
     private data class Item(
         val title: String,
         val url: String,
@@ -105,7 +115,7 @@ class TamilGunProvider : MainAPI() {
             if (title.isBlank()) return@mapNotNull null
             val year = el.selectFirst(".year")?.text()?.filter { it.isDigit() }?.take(4)?.toIntOrNull()
             val qual = el.selectFirst(".rating")?.text()?.trim()?.ifBlank { null }
-            Item(title, url, img?.attr("src")?.ifBlank { null }, year, qual)
+            Item(title, url, fixPoster(img?.attr("src")?.ifBlank { null }), year, qual)
         }
     }
 
@@ -151,8 +161,8 @@ class TamilGunProvider : MainAPI() {
         val title = doc.title().removeSuffix(" - TamilGun").trim()
             .ifBlank { doc.selectFirst("h1")?.text()?.trim().orEmpty() }
             .ifBlank { "TamilGun" }
-        val poster = doc.selectFirst("meta[property=og:image]")?.attr("content")?.ifBlank { null }
-            ?: doc.selectFirst("meta[name=twitter:image]")?.attr("content")?.ifBlank { null }
+        val poster = fixPoster(doc.selectFirst("meta[property=og:image]")?.attr("content")?.ifBlank { null }
+            ?: doc.selectFirst("meta[name=twitter:image]")?.attr("content")?.ifBlank { null })
         val plot = doc.selectFirst("meta[property=og:description]")?.attr("content")?.trim()?.ifBlank { null }
         val series = isSeries(title) || looksSeriesFromUrl(u)
         return if (series) {
