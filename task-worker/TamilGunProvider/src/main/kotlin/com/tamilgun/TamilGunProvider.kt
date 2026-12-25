@@ -186,7 +186,7 @@ class TamilGunProvider : MainAPI() {
             ?: return false
         val emitted = mutableSetOf<String>()
         var any = false
-        fun emit(srcName: String, stream: String, type: ExtractorLinkType, headers: Map<String, String>) {
+        suspend fun emit(srcName: String, stream: String, type: ExtractorLinkType, headers: Map<String, String>) {
             if (!emitted.add(stream)) return
             callback(
                 newExtractorLink(
@@ -196,7 +196,7 @@ class TamilGunProvider : MainAPI() {
                     type = type
                 ) {
                     this.headers = headers
-                    this.referer = headers["Referer"]
+                    this.referer = headers["Referer"] ?: ""
                     quality = 720
                 }
             )
@@ -275,7 +275,7 @@ class TamilGunProvider : MainAPI() {
 
     // ---------------- PlayAllu protocol (port of Deccan base.playallu) ----------------
 
-    private fun resolvePlayAllu(embedUrl: String, detailUrl: String): String? {
+    private suspend fun resolvePlayAllu(embedUrl: String, detailUrl: String): String? {
         val refOrigin = originOf(detailUrl)
         val page = app.get(embedUrl, headers = uaHeaders + mapOf("Referer" to "$refOrigin/")).text
         fun grab(key: String): String =
